@@ -1,0 +1,43 @@
+<section class="gallery-masonry">
+
+  <!-- HEADER (اختياري بس بيدي شكل احترافي) -->
+  <div class="gallery-header">
+    <h1>ياقوت</h1>
+    <p>استكشف أعمالاً فنية مختارة من مبدعينا</p>
+  </div>
+
+  <div class="masonry">
+
+    <div
+      class="item"
+      *ngFor="let item of data"
+      (click)="theData = item"
+      [ngClass]="{
+        'hide': item.hide && userData.role == 'Admin',
+        'd-none': item.hide && userData.role == 'User'
+      }">
+
+      <div class="image-wrapper">
+        <img [src]="item.images[0]" loading="lazy">
+      </div>
+
+      <!-- OVERLAY -->
+      <div class="overlay">
+        <div class="info">
+          <h4>{{item.name}}</h4>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- VIEWER -->
+<div class="viewer" *ngIf="theData">
+  <app-photodetails
+    [data]="theData"
+    (Close)="theData = $event">
+  </app-photodetails>
+</div>

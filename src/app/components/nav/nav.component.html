@@ -1,0 +1,46 @@
+<nav class="nav-lux">
+
+  <div class="nav-container">
+
+    <!-- LEFT -->
+    <div class="nav-left" routerLink="/home">
+      <div class="logo"></div>
+      <span class="brand">ياقوت</span>
+    </div>
+
+    <!-- CENTER -->
+    <div class="nav-center">
+      <span
+        routerLink="/gallery"
+        routerLinkActive="active"
+        class="nav-item">
+        المعرض
+      </span>
+    </div>
+
+    <!-- RIGHT -->
+    <div class="nav-right">
+
+      <!-- ADMIN -->
+      <div
+        class="icon-btn add"
+        *ngIf="userData.role=='Admin'"
+        routerLink="/Admin">
+        <i class="bi bi-plus-lg"></i>
+      </div>
+
+      <!-- AVATAR -->
+      <!-- <div class="avatar">
+        <img src="https://i.pravatar.cc/40" alt="">
+      </div> -->
+
+      <!-- LOGOUT -->
+      <div class="icon-btn logout" (click)="logout()">
+        <i class="bi bi-box-arrow-right"></i>
+      </div>
+
+    </div>
+
+  </div>
+
+</nav>

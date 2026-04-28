@@ -1,0 +1,91 @@
+<section class="auth-page">
+
+  <!-- LOGIN -->
+  <div class="auth-box" [ngClass]="isLogin ? 'show' : 'hide'">
+
+    <div class="header text-center">
+      <h1 class="brand">GALLERY</h1>
+      <p class="sub">Discover your style</p>
+    </div>
+
+    <form [formGroup]="logInForm" (submit)="Login()" class="form">
+
+      <p class="error" *ngIf="loginErr">{{loginErr}}</p>
+
+      <div class="field">
+        <input type="email" placeholder="Email" formControlName="email">
+        <div class="error small"
+          *ngIf="logInForm.get('email')?.touched && logInForm.get('email')?.invalid">
+          <p *ngIf="logInForm.get('email')?.errors?.['required']">Email is required</p>
+          <p *ngIf="logInForm.get('email')?.errors?.['email']">Invalid email</p>
+        </div>
+      </div>
+
+      <div class="field">
+        <input type="password" placeholder="Password" formControlName="password">
+        <p class="error small" *ngIf="cpassErr">Password is required</p>
+      </div>
+
+      <button class="btn-main w-100">
+        <span *ngIf="!LOGINloading">LOGIN</span>
+        <i *ngIf="LOGINloading" class="spinner-border"></i>
+      </button>
+
+    </form>
+
+    <p class="switch">
+      Don't have an account?
+      <span (click)="switch()">Sign Up</span>
+    </p>
+
+  </div>
+
+
+  <!-- SIGN UP -->
+  <div class="auth-box" [ngClass]="!isLogin ? 'show' : 'hide'">
+
+    <div class="header text-center">
+      <h1 class="brand">GALLERY</h1>
+      <p class="sub">Create your account</p>
+    </div>
+
+    <form [formGroup]="signUpForm" (submit)="signUp()" class="form">
+
+      <p class="error" *ngIf="signupErr">{{signupErr}}</p>
+
+      <div class="field">
+        <input type="text" placeholder="User name" formControlName="userName">
+      </div>
+
+      <div class="field">
+        <input type="email" placeholder="Email" formControlName="email">
+        <p class="error small">{{signUpEmailErr}}</p>
+      </div>
+
+      <div class="field">
+        <input type="password" placeholder="Password" formControlName="password">
+        <p class="error small">{{signUpPasswordErr}}</p>
+      </div>
+
+      <div class="field">
+        <input type="password" placeholder="Confirm password" formControlName="confirmPassword">
+        <p class="error small" *ngIf="cpassErr">
+          Confirm password must match
+        </p>
+      </div>
+
+      <button class="btn-main w-100">
+        <span *ngIf="!SIGNUPloading">SIGN UP</span>
+        <i *ngIf="SIGNUPloading" class="spinner-border"></i>
+      </button>
+
+    </form>
+
+    <p class="switch">
+      Already have an account?
+      <span (click)="switch()">Login</span>
+    </p>
+
+  </div>
+
+</section>

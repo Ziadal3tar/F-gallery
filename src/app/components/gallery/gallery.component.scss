@@ -1,0 +1,141 @@
+.gallery-masonry {
+  padding: 60px 6%;
+  background: #ffffff;
+  min-height: 100vh;
+
+  /* HEADER */
+  .gallery-header {
+    margin-bottom: 40px;
+
+    h1 {
+      color: rgb(0, 0, 0);
+      font-size: 45px;
+      font-weight: 600;
+      letter-spacing: -1px;
+    }
+
+    p {
+      color: rgba(0, 0, 0, 1);
+      margin-top: 6px;
+      font-size: 20px;
+    }
+  }
+
+  /* MASONRY */
+  .masonry {
+    column-count: 4;
+    column-gap: 18px;
+
+    @media (max-width: 1200px) {
+      column-count: 3;
+    }
+
+    @media (max-width: 768px) {
+      column-count: 2;
+    }
+
+    @media (max-width: 500px) {
+      column-count: 1;
+    }
+  }
+
+  /* ITEM */
+  .item {
+    position: relative;
+    margin-bottom: 18px;
+    break-inside: avoid;
+    cursor: pointer;
+
+    border-radius: 18px;
+    overflow: hidden;
+
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+
+    /* IMAGE */
+    .image-wrapper {
+      overflow: hidden;
+
+      img {
+        width: 100%;
+        display: block;
+        border-radius: 18px;
+        transition: transform 0.6s ease, filter 0.4s;
+      }
+    }
+
+    /* OVERLAY */
+    .overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to top,
+        rgba(0,0,0,0.8),
+        rgba(0,0,0,0.1)
+      );
+
+      opacity: 0;
+      transition: 0.35s ease;
+
+      display: flex;
+      align-items: flex-end;
+      padding: 16px;
+    }
+
+    .info {
+      transform: translateY(10px);
+      transition: 0.3s;
+
+      h4 {
+        color: white;
+        font-size: 14px;
+        font-weight: 500;
+        margin: 0;
+      }
+    }
+
+    /* HOVER EFFECT */
+    &:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+
+      img {
+        transform: scale(1.08);
+        filter: brightness(0.9);
+      }
+
+      .overlay {
+        opacity: 1;
+      }
+
+      .info {
+        transform: translateY(0);
+      }
+    }
+  }
+
+  /* ADMIN HIDDEN */
+  .hide {
+    opacity: 0.3;
+    filter: grayscale(1);
+  }
+}
+
+/* VIEWER */
+.viewer {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.9);
+  backdrop-filter: blur(12px);
+  z-index: 3000;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0 }
+  to { opacity: 1 }
+}

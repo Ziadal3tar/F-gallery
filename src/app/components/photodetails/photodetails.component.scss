@@ -1,0 +1,269 @@
+.art-viewer {
+  position: fixed;
+  inset: 0;
+background: rgb(203 203 203 / 75%);  z-index: 3000;
+  overflow: hidden;
+
+  display: flex;
+  flex-direction: row;
+
+  @media (max-width: 768px) {
+    flex-direction: column;
+  }
+}
+
+/* IMAGE */
+.art-image,
+.art-image-phone {
+  flex: 1;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+}
+
+.art-image {
+  @media (max-width: 768px) {
+    display: none;
+  }
+}
+
+.art-image-phone {
+  @media (min-width: 768px) {
+    display: none;
+  }
+
+  @media (max-width: 768px) {
+    height: 45vh;
+  }
+}
+
+/* PANEL */
+.art-panel {
+  width: 500px;
+  height: 100%;
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  backdrop-filter: blur(20px);
+background: rgb(203 203 203 / 75%);  border-left: 1px solid rgba(255,255,255,0.08);
+  overflow-y: auto;
+  padding-bottom: 80px;
+
+  @media (max-width: 768px) {
+    width: 100%;
+    height: 55vh;
+    position: relative;
+    border-left: none;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    border-radius: 20px 20px 0 0;
+    padding: 15px;
+    gap: 12px;
+  }
+}
+
+/* CLOSE BUTTON */
+.close-btn {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  background: rgba(0,0,0,0.5);
+  backdrop-filter: blur(10px);
+  padding: 10px;
+  border-radius: 50%;
+  cursor: pointer;
+  color: rgb(0, 0, 0);
+      width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* HEADER */
+.header {
+  display: flex;
+  justify-content: space-between;
+
+  h2 {
+    font-size: 28px;
+    color: rgb(0, 0, 0);
+  }
+
+  p {
+    font-size: 14px;
+    color: rgba(0, 0, 0, 0.6);
+  }
+
+  input {
+    width: 100%;
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 6px;
+    color: rgb(0, 0, 0);
+  }
+
+  @media (max-width: 768px) {
+    flex-direction: column;
+    gap: 10px;
+
+    h2 {
+      font-size: 20px;
+    }
+  }
+}
+
+/* ACTIONS */
+.actions {
+  display: flex;
+  gap: 12px;
+
+  .action {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 12px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.05);
+    color: #404040;
+    cursor: pointer;
+
+    &:hover {
+      background: rgba(255,255,255,0.1);
+      color: rgb(0, 0, 0);
+    }
+  }
+
+  .liked {
+    color: #ff4d4d;
+  }
+}
+
+/* COMMENT INPUT (sticky) */
+.add-comment {
+  display: flex;
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 10px;
+
+  position: sticky;
+  bottom: 0;
+  background: rgba(20,20,20,0.95);
+  backdrop-filter: blur(10px);
+  z-index: 10;
+
+  input {
+    flex: 1;
+    padding: 12px;
+    background: transparent;
+    border: none;
+    color: rgb(255, 255, 255);
+  }
+
+  button {
+    background: transparent;
+    border: none;
+    padding: 0 15px;
+    color: #ffffff;
+  }
+}
+
+/* COMMENTS */
+.comments {
+  display: flex;
+  flex-direction: column;
+}
+
+.comment {
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(28, 28, 28, 0.20);
+
+  p {
+    color: #404040;
+    font-size: 14px;
+  }
+}
+
+.comment-top {
+  display: flex;
+  justify-content: space-between;
+}
+
+/* USER */
+.user {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  img {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+  }
+
+  span {
+    font-size: 13px;
+    color: #000000;
+  }
+}
+
+.reply-btn {
+  font-size: 12px;
+  color: #404040;
+  cursor: pointer;
+}
+
+/* REPLY */
+.reply-box {
+  display: flex;
+  margin-top: 8px;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+
+  input {
+    flex: 1;
+    padding: 8px;
+    background: transparent;
+    border: none;
+    color: rgb(0, 0, 0);
+  }
+
+
+
+
+
+
+  button {
+    background: transparent;
+    border: none;
+    padding: 0 15px;
+    color: #404040;
+  }
+
+
+
+
+
+
+}
+
+/* EDIT */
+.edit-actions {
+  display: flex;
+  gap: 10px;
+}
+.bi-three-dots{
+  cursor: pointer;
+}
+.dropdown-menu{
+  li{
+  cursor: pointer;
+
+  }
+}

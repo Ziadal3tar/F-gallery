@@ -1,0 +1,184 @@
+<section class="social-section" dir="rtl">
+
+  <p class="top-text">تواصل معنا عبر إنستجرام</p>
+
+
+  <div class="scene">
+
+    <div class="insta">
+      <span>اذهب إلى<br>إنستجرام ↗</span>
+    </div>
+
+    <div class="card card-0">
+      <img src="https://res.cloudinary.com/dqaf8jxn5/image/upload/v1777253624/premium_photo-1682125139523-92d7def89cd1_hay0l3.avif">
+      <button>عرض المنشور ↗</button>
+    </div>
+
+    <div class="card card-1">
+      <img src="https://res.cloudinary.com/dqaf8jxn5/image/upload/v1777253679/photo-1582561424760-0321d75e81fa_dnaijt.avif">
+      <button>عرض المنشور ↗</button>
+    </div>
+
+    <div class="card card-2">
+      <img src="https://res.cloudinary.com/dqaf8jxn5/image/upload/v1777253911/photo-1515405295579-ba7b45403062_pqd2dg.avif">
+      <button>عرض المنشور ↗</button>
+    </div>
+
+    <div class="card card-3">
+      <img src="https://res.cloudinary.com/dqaf8jxn5/image/upload/v1777253939/photo-1547891654-e66ed7ebb968_g2wtec.avif">
+      <button>عرض المنشور ↗</button>
+    </div>
+
+  </div>
+  <h1 class="bg-title">ياقوت</h1>
+
+</section>
+<section class="featured" dir="rtl">
+
+  <div class="container">
+
+    <!-- RIGHT (النص) -->
+    <div class="content">
+
+      <p class="sub">مجموعة جديدة</p>
+
+      <h2>
+        صُممت خصيصًا<br>
+        لعشاق الأناقة
+      </h2>
+
+      <p class="desc">
+        اكتشف أحدث تصميماتنا من المجوهرات المصنوعة بعناية لتُبرز أناقتك في كل وقت.
+      </p>
+
+      <div class="features">
+        <div class="item">
+          <i class="bi bi-gem"></i>
+          <span>جودة عالية</span>
+        </div>
+
+        <div class="item">
+          <i class="bi bi-stars"></i>
+          <span>تصميم فريد</span>
+        </div>
+
+        <div class="item">
+          <i class="bi bi-truck"></i>
+          <span>توصيل سريع</span>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="primary">تسوق الآن</button>
+        <button class="secondary">استكشف</button>
+      </div>
+
+    </div>
+
+    <!-- LEFT (الصورة) -->
+    <div class="image">
+      <img src="https://res.cloudinary.com/dqaf8jxn5/image/upload/v1777253624/premium_photo-1682125139523-92d7def89cd1_hay0l3.avif">
+    </div>
+
+  </div>
+
+</section>
+<section class="testimonials" dir="rtl">
+
+  <div class="header">
+    <p class="sub">آراء عملائنا</p>
+    <h2>ماذا يقول عملاؤنا</h2>
+  </div>
+
+  <div class="reviews">
+
+    <div class="review" *ngFor="let item of reviews">
+
+      <div class="stars">
+        <i class="bi bi-star-fill" *ngFor="let s of [1,2,3,4,5]"></i>
+      </div>
+
+      <p class="text">
+        {{item.comment}}
+      </p>
+
+      <div class="user">
+        <img src="https://i.pravatar.cc/50" alt="">
+        <div>
+          <h4>{{item.name}}</h4>
+          <span>عميل</span>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+<section class="faq" dir="rtl">
+
+  <div class="header">
+    <p class="sub">الأسئلة الشائعة</p>
+    <h2>كل ما تحتاج معرفته</h2>
+  </div>
+
+  <div class="faq-list">
+
+    <div class="faq-item" *ngFor="let item of faqs; let i = index">
+
+      <div class="question" (click)="toggle(i)">
+        <span>{{item.q}}</span>
+        <i class="bi" [ngClass]="item.open ? 'bi-dash' : 'bi-plus'"></i>
+      </div>
+
+      <div class="answer" [class.open]="item.open">
+        {{item.a}}
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+<footer class="footer" dir="rtl">
+
+  <div class="newsletter">
+    <h3>انضم إلى قائمتنا</h3>
+    <p>احصل على أحدث العروض والتحديثات</p>
+
+    <div class="input-box">
+      <input placeholder="أدخل بريدك الإلكتروني">
+      <button>اشترك</button>
+    </div>
+  </div>
+
+  <div class="links">
+
+    <div>
+      <h4>روابط</h4>
+      <a>الرئيسية</a>
+      <a>المتجر</a>
+      <a>من نحن</a>
+    </div>
+
+    <div>
+      <h4>الدعم</h4>
+      <a>الأسئلة الشائعة</a>
+      <a>سياسة الاسترجاع</a>
+      <a>تواصل معنا</a>
+    </div>
+
+    <div>
+      <h4>تابعنا</h4>
+      <div class="social">
+        <i class="bi bi-instagram"></i>
+        <i class="bi bi-facebook"></i>
+        <i class="bi bi-tiktok"></i>
+      </div>
+    </div>
+
+  </div>
+
+  <p class="copy">© 2026 جميع الحقوق محفوظة</p>
+
+</footer>

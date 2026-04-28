@@ -1,0 +1,51 @@
+<section class="add-modal">
+
+  <div class="modal-box">
+
+    <!-- close -->
+    <div class="close" routerLink="/home">
+      <i class="bi bi-x-lg"></i>
+    </div>
+
+    <!-- title -->
+    <h3 class="title">Add Artwork</h3>
+
+    <!-- error -->
+    <p class="error" *ngIf="errMessage">{{errMessage}}</p>
+
+    <!-- inputs -->
+    <div class="input-group">
+      <input type="text" [(ngModel)]="name" required>
+      <label>Name</label>
+    </div>
+
+    <div class="input-group">
+      <input type="text" [(ngModel)]="description" required>
+      <label>Description</label>
+    </div>
+
+    <!-- upload -->
+    <div class="upload-area" (click)="file.click()">
+      <input #file type="file" hidden (change)="uploads($event)">
+      <i class="bi bi-cloud-upload"></i>
+      <p>Upload Artwork</p>
+    </div>
+
+    <!-- actions -->
+    <div class="actions">
+
+      <span class="success" *ngIf="added">{{added}}</span>
+
+      <button class="add-btn" (click)="add()">
+
+        <span *ngIf="!loading">Add Artwork</span>
+
+        <span *ngIf="loading" class="loader"></span>
+
+      </button>
+
+    </div>
+
+  </div>
+
+</section>
