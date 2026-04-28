@@ -47,7 +47,13 @@ export class LoginComponent {
     private SharingService: SharingService
   ) {}
 isLogin  = false;
-
+ngOnInit(): void {
+   alert(
+  '=== Admin Account ===\n' +
+  'Email: admin@gmail.com\n' +
+  'Password: 123456\n\n'
+);
+}
 switch() {
   this.isLogin = !this.isLogin;
 }
