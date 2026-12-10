@@ -1,116 +1,15 @@
-<section class="art-viewer">
-<div class="close-btn" (click)="close()">
-        <i class="bi bi-x-lg text-white"></i>
-      </div>
-  <!-- IMAGE -->
-
-
-  <div class="art-image-phone py-3" (click)="openImage(0,$event)">
-    <img [src]="data.images[0]" alt="">
-  </div>
-
-  <!-- PANEL -->
-  <div class="art-panel">
-
-    <!-- HEADER -->
-    <div class="header">
-
-
-      <div class="title-box pt-4">
-        <h2 *ngIf="!edit">{{data.name}}</h2>
-        <input *ngIf="edit" [(ngModel)]="name">
-
-        <p *ngIf="!edit">{{data.description}}</p>
-        <input *ngIf="edit" [(ngModel)]="description">
-      </div>
-
-      <!-- ADMIN -->
-      <div class="admin" *ngIf="userData.role == 'Admin'">
-        <i class="bi bi-three-dots" data-bs-toggle="dropdown"></i>
-        <ul class="dropdown-menu">
-          <li (click)="openEdit()">Edit</li>
-          <li (click)="hideProd()">Hide</li>
-          <li (click)="deleteProduct(data._id)">Delete</li>
-        </ul>
-      </div>
-    </div>
-
-    <!-- ACTIONS -->
-    <div class="actions">
-      <div class="action like" (click)="like($event)" [class.liked]="ifLike()">
-        <i class="bi bi-heart-fill"></i>
-        <span>{{data.likes?.length}}</span>
-      </div>
-
-      <div class="action">
-        <i class="bi bi-chat-dots"></i>
-        <span>{{data.comments?.length}}</span>
-      </div>
-    </div>
-
-    <!-- ADD COMMENT -->
-    <div class="add-comment">
-      <input [(ngModel)]="comment" placeholder="Write a comment...">
-      <button (click)="addComment()">
-        <i class="bi bi-send"></i>
-      </button>
-    </div>
-
-    <!-- COMMENTS -->
-    <div class="comments">
-
-      <div class="comment" *ngFor="let comment of data.comments" [ngClass]="{
-             'opacity-50': comment.hide && userData.role == 'Admin',
-             'd-none': comment.hide && userData.role == 'User'
-           }">
-
-        <div class="comment-top">
-          <div class="user">
-            <img src="https://i.pravatar.cc/40" alt="">
-            <span>{{comment.userId?.userName}}</span>
-          </div>
-
-          <div class="dropdown" *ngIf="userData.role == 'Admin' || userData._id == comment.userId._id">
-            <i class="bi bi-three-dots" data-bs-toggle="dropdown"></i>
-            <ul class="dropdown-menu">
-              <li *ngIf="userData.role=='Admin'" (click)="hideComment(comment._id)">Hide</li>
-              <li (click)="deleteComment(comment._id)">Delete</li>
-            </ul>
-          </div>
-        </div>
-
-        <p>{{comment.comment}}</p>
-
-        <span class="reply-btn" (click)="comment.showReply = !comment.showReply">
-          Reply
-        </span>
-
-        <div class="reply-box" *ngIf="comment.showReply">
-          <input [(ngModel)]="reply" placeholder="Write reply...">
-          <button (click)="addReply(comment._id)">
-            <i class="bi bi-send"></i>
-          </button>
-        </div>
-
-        <div class="replies">
-          <div class="reply" *ngFor="let reply of comment.replies">
-            <span class="user">{{reply.userId?.userName}}</span>
-            <p>{{reply.reply}}</p>
-          </div>
-        </div>
-
-      </div>
-
-    </div>
-
-    <!-- EDIT -->
-    <div class="edit-actions" *ngIf="edit">
-      <button class="save" (click)="save()">Save</button>
-      <button class="cancel" (click)="cancel()">Cancel</button>
-    </div>
-
-  </div>
-  <div class="art-image" (click)="openImage(0,$event)">
-    <img [src]="data.images[0]" alt="">
-  </div>
-</section>
+<dialog #viewer aria-labelledby="work-name" (cancel)="$event.preventDefault();close()" (click)="$event.target===viewer && close()">
+<article [class.expanded]="expanded"><header class="bar"><span>بطاقة العمل</span><button class="arrow-btn" aria-label="إغلاق بطاقة العمل" autofocus (click)="close()">×</button></header>
+<div class="layout"><figure class="canvas"><div class="mat"><img *ngIf="data.images[index] && !broken; else absent" [src]="image(data.images[index],expanded?1800:1100)" [alt]="data.name" (error)="broken=true"><ng-template #absent>الصورة غير متاحة</ng-template></div>
+<figcaption><button class="text-link" (click)="expanded=!expanded" [attr.aria-expanded]="expanded">{{expanded?'العودة إلى التفاصيل':'تكبير الصورة'}} <span aria-hidden="true">⤢</span></button><div class="steps" *ngIf="data.images.length>1"><button class="arrow-btn" aria-label="الصورة السابقة" (click)="turn(-1)">→</button><span dir="ltr">{{index+1}} / {{data.images.length}}</span><button class="arrow-btn" aria-label="الصورة التالية" (click)="turn(1)">←</button></div></figcaption>
+<div class="filmstrip" *ngIf="data.images.length>1" role="group" aria-label="صور اللوحة"><button type="button" *ngFor="let url of data.images; index as i" [attr.aria-pressed]="index===i" [attr.aria-label]="'عرض الصورة '+(i+1)" (click)="showImage(i)"><img [src]="image(url,128)" alt="" loading="lazy"></button></div></figure>
+<section class="info" [hidden]="expanded"><p class="eyebrow">عن اللوحة</p><h2 class="heading" id="work-name" dir="auto">{{data.name}}</h2><p class="description" dir="auto">{{data.description}}</p>
+<p *ngIf="error" class="notice error" role="alert">{{error}}</p>
+<div class="social"><button *ngIf="member; else guestLikes" class="btn outline" [attr.aria-pressed]="!!member.likes?.includes(data._id)" [disabled]="busy" (click)="like()">♡ إعجاب · {{data.likes?.length || 0}}</button><ng-template #guestLikes><span>♡ {{data.likes?.length || 0}} إعجاب</span></ng-template></div>
+<section *ngIf="member?.role==='Admin'" class="manage"><h3>إدارة العمل</h3><div class="actions"><button class="text-link" (click)="editing?editing=false:beginEdit()">{{editing?'إلغاء التعديل':'تعديل'}}</button><button class="text-link" [disabled]="busy" (click)="visibility()">{{data.hide?'إظهار':'إخفاء'}}</button><button class="text-link danger" [disabled]="busy" (click)="removeWork()">حذف العمل</button></div>
+<form *ngIf="editing" class="form-grid" (ngSubmit)="save()"><label class="field">اسم العمل<input name="title" [(ngModel)]="name" required></label><label class="field">الوصف<textarea name="description" [(ngModel)]="description" required></textarea></label><fieldset><legend>الصور الحالية</legend><label *ngFor="let url of data.images; index as i" class="thumb"><input type="checkbox" [checked]="removed.has(i)" (change)="removed.has(i)?removed.delete(i):removed.add(i)"><img [src]="image(url,120)" alt=""> حذف الصورة {{i+1}}</label></fieldset><label class="field">إضافة صور<input type="file" multiple accept="image/*" (change)="pick($event)"></label><button class="btn accent" [disabled]="busy">حفظ التعديلات</button></form></section>
+</section></div>
+<section class="discussion" [hidden]="expanded" aria-labelledby="discussion-title">
+<header class="discussion-head"><h3 class="heading" id="discussion-title">نقاش اللوحة</h3><span>{{visibleComments.length}} تعليقات</span></header>
+<p *ngIf="!visibleComments.length" class="muted">لم يكتب أحد عن هذه اللوحة بعد. ما أول تفصيل لفت انتباهك؟</p><form *ngIf="member; else signIn" class="form-grid" (ngSubmit)="post()"><label class="field">تعليقك<textarea name="comment" rows="2" [(ngModel)]="comment" required></textarea></label><button class="btn" [disabled]="busy || !comment.trim()">نشر التعليق</button></form><ng-template #signIn><a class="text-link" routerLink="/register" (click)="close()">سجّل الدخول للمشاركة ←</a></ng-template>
+<div class="thread" *ngFor="let c of visibleComments"><header class="author"><span aria-hidden="true">{{(c.userId?.userName || 'ز').slice(0,1)}}</span><strong dir="auto">{{c.userId?.userName || 'زائر المعرض'}}</strong></header><small *ngIf="c.hide"> · مخفي</small><p dir="auto">{{c.comment}}</p><div *ngFor="let r of c.replies" class="reply"><strong>{{r.userId?.userName}}</strong><p dir="auto">{{r.reply}}</p></div><div class="actions" *ngIf="member"><button class="text-link" (click)="replying=replying===c._id?'':c._id;reply=''">ردّ</button><button *ngIf="member.role==='Admin'" class="text-link" [disabled]="busy" (click)="moderate(c._id,true)">{{c.hide?'إظهار التعليق':'إخفاء التعليق'}}</button><button *ngIf="member.role==='Admin'||member._id===c.userId?._id" class="text-link danger" [disabled]="busy" (click)="moderate(c._id,false)">حذف التعليق</button></div><form *ngIf="replying===c._id" class="form-grid" (ngSubmit)="post(c._id)"><label class="field">ردّك<input name="reply" [(ngModel)]="reply" required></label><button class="btn" [disabled]="busy || !reply.trim()">نشر الردّ</button></form></div></section></article></dialog>

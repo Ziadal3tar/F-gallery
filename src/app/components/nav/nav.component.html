@@ -1,46 +1,7 @@
-<nav class="nav-lux">
-
-  <div class="nav-container">
-
-    <!-- LEFT -->
-    <div class="nav-left" routerLink="/home">
-      <div class="logo"></div>
-      <span class="brand">ياقوت</span>
-    </div>
-
-    <!-- CENTER -->
-    <div class="nav-center">
-      <span
-        routerLink="/gallery"
-        routerLinkActive="active"
-        class="nav-item">
-        المعرض
-      </span>
-    </div>
-
-    <!-- RIGHT -->
-    <div class="nav-right">
-
-      <!-- ADMIN -->
-      <div
-        class="icon-btn add"
-        *ngIf="userData.role=='Admin'"
-        routerLink="/Admin">
-        <i class="bi bi-plus-lg"></i>
-      </div>
-
-      <!-- AVATAR -->
-      <!-- <div class="avatar">
-        <img src="https://i.pravatar.cc/40" alt="">
-      </div> -->
-
-      <!-- LOGOUT -->
-      <div class="icon-btn logout" (click)="logout()">
-        <i class="bi bi-box-arrow-right"></i>
-      </div>
-
-    </div>
-
-  </div>
-
-</nav>
+<header class="site-header"><div class="shell nav-row">
+<a class="brand" routerLink="/home" (click)="open=false" aria-label="F-Gallery، الرئيسية"><img src="assets/exhibition/mark.svg" alt="">F<i>Gallery</i></a>
+<nav class="nav-links" aria-label="التنقل الرئيسي" id="navigation" [class.open]="open" (click)="open=false">
+<a routerLink="/home" routerLinkActive="active" ariaCurrentWhenActive="page" [routerLinkActiveOptions]="{exact:true}">الرئيسية</a><a routerLink="/gallery" routerLinkActive="active" ariaCurrentWhenActive="page">الأعمال الفنية</a><a routerLink="/home" fragment="contact">تواصل معنا</a>
+<a *ngIf="(store.currentUserData | async)?.role==='Admin'" routerLink="/Admin" routerLinkActive="active" ariaCurrentWhenActive="page">إضافة عمل</a></nav>
+<div class="account"><button *ngIf="store.currentUserData|async; else guest" class="account-link" (click)="logout()">خروج <span aria-hidden="true">↗</span></button><ng-template #guest><a class="account-link" routerLink="/register" (click)="open=false">حسابي <span aria-hidden="true">↗</span></a></ng-template>
+<button id="menu-toggle" class="arrow-btn" (click)="open=!open" [attr.aria-expanded]="open" aria-controls="navigation" [attr.aria-label]="open?'إغلاق القائمة':'فتح القائمة'">{{open?'×':'☰'}}</button></div></div></header>

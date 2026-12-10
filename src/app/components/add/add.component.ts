@@ -1,62 +1,34 @@
-import { SharingService } from 'src/app/services/sharing.service';
-import { Component, EventEmitter, Input, Output } from '@angular/core';
-import { ProductsService } from 'src/app/services/products.service';
+import { Component, EventEmitter, OnDestroy, Output } from '@angular/core';
+import { finalize } from 'rxjs';
+import { ProductsService } from '../../services/products.service';
+import { SharingService } from '../../services/sharing.service';
 
-@Component({
-  selector: 'app-add',
-  templateUrl: './add.component.html',
-  styleUrls: ['./add.component.scss']
-})
-export class AddComponent {
-  @Output() Close: EventEmitter<any> = new EventEmitter<any>();
-  description:any=''
-  name:any=''
-  files:any
-  errMessage:any
-  loading:Boolean = false
-  added:any=''
-constructor(private ProductsService:ProductsService,private SharingService:SharingService){}
-  add() {
-if (this.name != '' && this.name != undefined && this.name != 'undefined'&& this.name != null &&this.description != '' && this.description != undefined && this.description != 'undefined'&& this.description != null && this.files != '' && this.files != undefined && this.files != 'undefined'&& this.description != null) {
-this.loading = !this.loading
-  this.errMessage = ''
-  const formData = new FormData();
-  for (let i = 0; i < this.files?.length; i++) {
-    const element = this.files[i];
-    formData.append('image', element);
+@Component({selector:'app-add',templateUrl:'./add.component.html',styleUrls:['./add.component.scss']})
+export class AddComponent implements OnDestroy {
+  @Output() Close = new EventEmitter<boolean>();
+  name=''; description=''; notice=''; busy=false; success=false;
+  photos: {file:File;url:string}[]=[];
+  constructor(private api:ProductsService,private store:SharingService){}
+  private resetPhotos(){this.photos.forEach(photo=>URL.revokeObjectURL(photo.url));this.photos=[];}
+  ngOnDestroy(){this.resetPhotos();}
+  pick(input:HTMLInputElement){
+    this.resetPhotos(); this.notice='';
+    this.photos=Array.from(input.files || []).map(file=>({file,url:URL.createObjectURL(file)}));
   }
-
-  formData.append('name', this.name);
-  formData.append('description', this.description);
-
-
-  this.ProductsService.add(formData).subscribe((data:any) => {
-    if (data.message == 'Created') {
-this.loading = !this.loading
-this.added = 'ADDED'
-setTimeout(() => {
-this.added = ''
-  
-}, 2000);
-      this.description = ''
-      this.name = ''
-      this.files =''
-      this.SharingService.updateProducts()
-      this.close()
-    }
-  })
-
-}else{
-this.errMessage ='الاسم و الوصف و الصوره مطلوبان'
-}
-  }
-  uploads(event: any) {
-    const { files } = event.target;
-    this.files = files;
-  }
-
-
-  close() {
-    this.Close.emit(false);
+  add(input:HTMLInputElement){
+    if(this.busy)return;
+    this.success=false;
+    if(!this.name.trim() || !this.description.trim() || !this.photos.length){this.notice='أضف اسم العمل ووصفه وصورة واحدة على الأقل.';return;}
+    const form=new FormData();
+    this.photos.forEach(photo=>form.append('image',photo.file));
+    form.append('name',this.name.trim()); form.append('description',this.description.trim());
+    this.busy=true; this.notice='';
+    this.api.add(form).pipe(finalize(()=>this.busy=false)).subscribe({
+      next:(r:{message?:string})=>{
+        if(r.message!=='Created'){this.notice='تعذّرت إضافة العمل. حاول مرة أخرى.';return;}
+        this.success=true;this.notice='تمت إضافة العمل إلى المعرض.';this.name='';this.description='';input.value='';
+        this.resetPhotos();this.store.updateProducts();this.Close.emit(false);
+      },error:()=>this.notice='تعذّرت إضافة العمل. تحقّق من الاتصال ثم أعد المحاولة.'
+    });
   }
 }

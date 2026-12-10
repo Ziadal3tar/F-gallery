@@ -1,23 +1,12 @@
-
 import { Injectable } from '@angular/core';
-import { ActivatedRouteSnapshot, CanActivate, Router, RouterStateSnapshot, UrlTree } from '@angular/router';
-import { Observable } from 'rxjs';
+import { CanActivate, Router, UrlTree } from '@angular/router';
+import { SharingService } from './sharing.service';
 
-@Injectable({
-  providedIn: 'root'
-})
-
-
+@Injectable({ providedIn: 'root' })
 export class LogoutGuard implements CanActivate {
-constructor(private Router:Router){}
-  canActivate(
-    route: ActivatedRouteSnapshot,
-    state: RouterStateSnapshot): Observable<boolean | UrlTree> | Promise<boolean | UrlTree> | boolean | UrlTree {
-    if (!localStorage.getItem('userToken')) {
-return true
-    }
-    this.Router.navigate(['/home'])
-    return false
-  }
+  constructor(private router: Router, private store: SharingService) {}
 
+  canActivate(): boolean | UrlTree {
+    return this.store.signedIn ? this.router.createUrlTree(['/home']) : true;
+  }
 }

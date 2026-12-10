@@ -1,2 +1,3 @@
-<app-nav></app-nav>
-<router-outlet></router-outlet>
+<a class="skip" href="#main-content" (click)="skip($event)">انتقل إلى المحتوى</a>
+<app-nav></app-nav><main id="main-content" tabindex="-1"><router-outlet></router-outlet></main>
+<footer class="site-footer"><div class="shell"><a class="brand" routerLink="/home" aria-label="F-Gallery، الرئيسية"><img src="assets/exhibition/mark.svg" alt="">F<i>Gallery</i></a><nav aria-label="روابط التذييل"><a routerLink="/home">الرئيسية</a><a routerLink="/gallery">الأعمال الفنية</a><a routerLink="/home" fragment="contact">تواصل معنا</a></nav></div></footer>

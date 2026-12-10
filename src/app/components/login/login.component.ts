@@ -1,132 +1,51 @@
-import { HttpErrorResponse } from "@angular/common/http";
-import { Component, ElementRef } from "@angular/core";
-import { FormControl, FormGroup, Validators } from "@angular/forms";
-import { Router } from "@angular/router";
-import { AuthService } from "src/app/services/auth.service";
-import { SharingService } from "src/app/services/sharing.service";
+import { Component } from '@angular/core';
+import { FormBuilder, Validators } from '@angular/forms';
+import { Router } from '@angular/router';
+import { finalize, timeout } from 'rxjs';
+import { AuthService } from '../../services/auth.service';
+import { SharingService } from '../../services/sharing.service';
 
-@Component({
-  selector: "app-login",
-  templateUrl: "./login.component.html",
-  styleUrls: ["./login.component.scss"],
-})
+@Component({selector:'app-login',templateUrl:'./login.component.html',styleUrls:['./login.component.scss']})
 export class LoginComponent {
-  login = true;
-  cpassErr: Boolean = false;
-  signupErr: any = "";
-  loginErr: any;
-  signUpPasswordErr: any = "";
-  signUpEmailErr: any = "";
-  SIGNUPloading:Boolean=false
-  LOGINloading:Boolean=false
-  passwordErr: any;
-  emailErr: any;
-  logInForm: FormGroup = new FormGroup({
-    email: new FormControl(null, [Validators.required, Validators.email]),
-    password: new FormControl(null, [Validators.required]),
-  });
-  signUpForm: FormGroup = new FormGroup({
-    userName: new FormControl(null, [
-      Validators.required,
-      Validators.minLength(3),
-      Validators.maxLength(20),
-    ]),
-
-    email: new FormControl(null, [Validators.required, Validators.email]),
-    password: new FormControl(null, [
-      Validators.required,
-      Validators.minLength(5),
-      Validators.maxLength(20),
-    ]),
-    confirmPassword: new FormControl(null, [Validators.required]),
-  });
-  constructor(
-    private ElementRef: ElementRef,
-    private AuthService: AuthService,
-    private Router: Router,
-    private SharingService: SharingService
-  ) {}
-isLogin  = false;
-ngOnInit(): void {
-   alert(
-  '=== Admin Account ===\n' +
-  'Email: admin@gmail.com\n' +
-  'Password: 123456\n\n'
-);
-}
-switch() {
-  this.isLogin = !this.isLogin;
-}
-
-  signUp() {
-    this.SIGNUPloading = !this.SIGNUPloading
-
-    this.AuthService.signUp(this.signUpForm.value).subscribe(
-      (data: any) => {
-        if (data.message == "added successfully") {
-    this.SIGNUPloading = !this.SIGNUPloading
-
-          this.cpassErr = false;
-          this.signupErr = "";
-          this.switch();
-        }
+  signup = false;
+  revealPassword = false;
+  readonly passwordTail = /[a-z0-9]{3}$/;
+  busy = false;
+  notice = '';
+  error = false;
+  loginForm = this.fb.nonNullable.group({email:['',[Validators.required,Validators.email]],password:['',[Validators.required, Validators.pattern(this.passwordTail)]]});
+  signupForm = this.fb.nonNullable.group({
+    userName:['',[Validators.required,Validators.minLength(3),Validators.maxLength(20)]],
+    email:['',[Validators.required,Validators.email]],password:['',[Validators.required,Validators.pattern(this.passwordTail)]],
+    confirmPassword:['',Validators.required]
+  },{validators: form => form.get('password')?.value === form.get('confirmPassword')?.value ? null : {mismatch:true}});
+  constructor(private fb: FormBuilder, private api: AuthService, private store: SharingService, private router: Router) {}
+  get form() { return this.signup ? this.signupForm : this.loginForm; }
+  switchMode(signup: boolean) { this.signup = signup; this.revealPassword = false; this.notice=''; this.error=false; }
+  submit() {
+    if (this.busy) return;
+    this.form.controls.email.setValue(this.form.controls.email.value.trim());
+    if (this.signup) this.signupForm.controls.userName.setValue(this.signupForm.controls.userName.value.trim());
+    this.form.markAllAsTouched();
+    this.error = true;
+    if (this.form.invalid) { this.notice='راجع الحقول الموضّحة أدناه.'; return; }
+    this.busy=true; this.notice='';
+    const request = this.signup ? this.api.signUp(this.signupForm.getRawValue()) : this.api.login(this.loginForm.getRawValue());
+    request.pipe(timeout(20000), finalize(() => this.busy=false)).subscribe({
+      next: (result: {token?:string;message?:string}) => {
+        if (this.signup && result.message==='added successfully') {
+          this.loginForm.controls.email.setValue(this.signupForm.controls.email.value);
+          this.signupForm.reset(); this.switchMode(false); this.notice='تم إنشاء حسابك. يمكنك تسجيل الدخول الآن.';
+        } else if (!this.signup && result.token) {
+          localStorage.setItem('userToken',result.token); this.store.updateUserData(); this.router.navigate(['/home']);
+        } else this.notice='تعذّر إكمال الطلب. حاول مرة أخرى.';
       },
-      (err: HttpErrorResponse) => {
-        console.log(err);
-
-        this.SIGNUPloading = !this.SIGNUPloading
-
-        if (err?.error?.validationArr) {
-          this.signupErr = "";
-          this.cpassErr = true;
-        } else if (
-          err.error.message == "this email already register" ||
-          err.error.message == "invalid email"
-        ) {
-          console.log('k');
-
-          this.signUpEmailErr = err.error.message;
-        } else {
-          this.cpassErr = false;
-        }
+      error: (err: {status?:number;name?:string;error?:{message?:string;validationArr?:unknown}}) => {
+        const messages: Record<string,string> = {'You have to confirm email first':'يحتاج هذا الحساب إلى تفعيل البريد قبل الدخول.','in valid password':'كلمة المرور غير صحيحة.','You have to register first':'أنشئ حسابًا بهذا البريد أولًا.','this email already register':'هذا البريد مسجّل بالفعل.','invalid email':'تحقّق من عنوان بريدك الإلكتروني.'};
+        if (err.name === 'TimeoutError' || err.status === 0) this.notice='تعذّر الاتصال بخدمة الحسابات. أعد المحاولة بعد قليل.';
+        else if (err.error?.validationArr) this.notice='رفضت الخدمة بيانات النموذج. راجع صيغة البريد وشروط كلمة المرور.';
+        else this.notice=messages[err.error?.message || ''] || 'تعذّر إكمال الطلب لدى خدمة الحسابات. حاول مجددًا.';
       }
-    );
-  }
-  Login() {
-    this.LOGINloading = !this.LOGINloading
-    this.AuthService.login(this.logInForm.value).subscribe(
-      (data: any) => {
-
-console.log(data);
-
-        if (data.token) {
-    this.LOGINloading = !this.LOGINloading
-
-          this.passwordErr = "";
-          this.emailErr = "";
-          this.loginErr = "";
-          localStorage.setItem("userToken", data.token);
-          this.SharingService.updateUserData();
-          this.Router.navigate(["/home"]);
-        }
-      },
-      (err: HttpErrorResponse) => {
-        console.log(err);
-
-    this.LOGINloading = !this.LOGINloading
-
-        if (err.error.message == "in valid password") {
-          this.emailErr = "";
-          this.passwordErr = "in valid password";
-        } else if (err.error.message == "You have to register first") {
-          this.passwordErr = "";
-          this.emailErr = "You have to register first";
-        } else {
-          this.passwordErr = "";
-          this.emailErr = "";
-          this.loginErr = err.error.message;
-        }
-      }
-    );
+    });
   }
 }

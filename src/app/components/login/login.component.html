@@ -1,91 +1,11 @@
-<section class="auth-page">
-
-  <!-- LOGIN -->
-  <div class="auth-box" [ngClass]="isLogin ? 'show' : 'hide'">
-
-    <div class="header text-center">
-      <h1 class="brand">GALLERY</h1>
-      <p class="sub">Discover your style</p>
-    </div>
-
-    <form [formGroup]="logInForm" (submit)="Login()" class="form">
-
-      <p class="error" *ngIf="loginErr">{{loginErr}}</p>
-
-      <div class="field">
-        <input type="email" placeholder="Email" formControlName="email">
-        <div class="error small"
-          *ngIf="logInForm.get('email')?.touched && logInForm.get('email')?.invalid">
-          <p *ngIf="logInForm.get('email')?.errors?.['required']">Email is required</p>
-          <p *ngIf="logInForm.get('email')?.errors?.['email']">Invalid email</p>
-        </div>
-      </div>
-
-      <div class="field">
-        <input type="password" placeholder="Password" formControlName="password">
-        <p class="error small" *ngIf="cpassErr">Password is required</p>
-      </div>
-
-      <button class="btn-main w-100">
-        <span *ngIf="!LOGINloading">LOGIN</span>
-        <i *ngIf="LOGINloading" class="spinner-border"></i>
-      </button>
-
-    </form>
-
-    <p class="switch">
-      Don't have an account?
-      <span (click)="switch()">Sign Up</span>
-    </p>
-
-  </div>
-
-
-  <!-- SIGN UP -->
-  <div class="auth-box" [ngClass]="!isLogin ? 'show' : 'hide'">
-
-    <div class="header text-center">
-      <h1 class="brand">GALLERY</h1>
-      <p class="sub">Create your account</p>
-    </div>
-
-    <form [formGroup]="signUpForm" (submit)="signUp()" class="form">
-
-      <p class="error" *ngIf="signupErr">{{signupErr}}</p>
-
-      <div class="field">
-        <input type="text" placeholder="User name" formControlName="userName">
-      </div>
-
-      <div class="field">
-        <input type="email" placeholder="Email" formControlName="email">
-        <p class="error small">{{signUpEmailErr}}</p>
-      </div>
-
-      <div class="field">
-        <input type="password" placeholder="Password" formControlName="password">
-        <p class="error small">{{signUpPasswordErr}}</p>
-      </div>
-
-      <div class="field">
-        <input type="password" placeholder="Confirm password" formControlName="confirmPassword">
-        <p class="error small" *ngIf="cpassErr">
-          Confirm password must match
-        </p>
-      </div>
-
-      <button class="btn-main w-100">
-        <span *ngIf="!SIGNUPloading">SIGN UP</span>
-        <i *ngIf="SIGNUPloading" class="spinner-border"></i>
-      </button>
-
-    </form>
-
-    <p class="switch">
-      Already have an account?
-      <span (click)="switch()">Login</span>
-    </p>
-
-  </div>
-
-</section>
+<div class="shell account-layout"><section><p class="eyebrow">حساب المعرض</p><h1 class="display">{{signup?'إنشاء حساب':'تسجيل الدخول'}}</h1><p class="muted">شارك قراءتك للأعمال، وأضف إعجاباتك وتعليقاتك.</p>
+<div class="modes" aria-label="خيارات الحساب"><button type="button" [attr.aria-pressed]="!signup" [disabled]="busy" (click)="switchMode(false)">تسجيل الدخول</button><button type="button" [attr.aria-pressed]="signup" [disabled]="busy" (click)="switchMode(true)">إنشاء حساب</button></div>
+<form class="form-grid" [formGroup]="form" (ngSubmit)="submit()" novalidate><p *ngIf="notice" class="notice" [class.error]="error" role="status">{{notice}}</p>
+<label *ngIf="signup" class="field">اسم المستخدم<input formControlName="userName" autocomplete="nickname" required><small *ngIf="signupForm.controls.userName.touched && signupForm.controls.userName.invalid">اكتب اسمًا من ٣ إلى ٢٠ حرفًا.</small></label>
+<label class="field">البريد الإلكتروني<input type="email" dir="ltr" autocomplete="email" formControlName="email" required><small *ngIf="form.controls.email.touched && form.controls.email.invalid">أدخل بريدًا إلكترونيًا صحيحًا.</small></label>
+<label class="field">كلمة المرور<input [type]="revealPassword?'text':'password'" dir="ltr" [attr.autocomplete]="signup?'new-password':'current-password'" formControlName="password" required><small *ngIf="form.controls.password.touched && form.controls.password.invalid">يجب أن تنتهي كلمة المرور بثلاثة محارف من الحروف الإنجليزية الصغيرة أو الأرقام.</small></label>
+<label *ngIf="signup" class="field">تأكيد كلمة المرور<input [type]="revealPassword?'text':'password'" dir="ltr" autocomplete="new-password" formControlName="confirmPassword" required><small *ngIf="signupForm.controls.confirmPassword.touched && (signupForm.controls.confirmPassword.invalid || signupForm.errors?.['mismatch'])">يجب أن تتطابق كلمتا المرور.</small></label>
+<small *ngIf="signup" class="muted">اختم كلمة المرور بثلاثة أحرف إنجليزية صغيرة أو أرقام، مثل abc أو 123.</small>
+<label class="show-password"><input type="checkbox" [checked]="revealPassword" (change)="revealPassword=!revealPassword"> إظهار كلمة المرور</label>
+<button class="btn accent" [disabled]="busy">{{busy?'جارٍ الإرسال…':signup?'إنشاء حساب':'دخول'}} <span aria-hidden="true">←</span></button></form></section>
+<figure><img src="assets/exhibition/form-640.webp" srcset="assets/exhibition/form-640.webp 640w, assets/exhibition/form-1200.webp 1200w" sizes="(max-width:740px) 90vw,48vw" alt="تمثال كلاسيكي داخل تكوين هندسي ملوّن"><figcaption>من أغلفة المعرض <span>تكوين رقمي</span></figcaption></figure></div>

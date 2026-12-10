@@ -1,1 +1,3 @@
-
+.site-footer{margin-top:var(--section);padding:32px 0;background:var(--ink);color:var(--paper)}.site-footer .shell,.site-footer nav{display:flex;align-items:center;justify-content:space-between;gap:24px}.site-footer nav{flex-wrap:wrap;font-size:.94rem}.site-footer a:hover{text-decoration:underline}@media(max-width:540px){.site-footer .shell{align-items:start;flex-direction:column}.site-footer nav{gap:18px}}
+.site-footer { background:var(--night); border-block-start:4px solid var(--accent); }
+.site-footer nav a { padding-block:10px; }

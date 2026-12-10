@@ -14,7 +14,7 @@ export class AuthService {
       return this.HttpClient.post(`${this.baseUrl}/signUp`, data);
     }
     login(data: any): any {
-      return this.HttpClient.post(`${this.baseUrl}/login`, data);
+      return this.HttpClient.post(`${this.baseUrl}/logIn`, data);
     }
     sendMessage(data: any): any {
       return this.HttpClient.post(`${this.baseUrl}/sendMessage`, data);

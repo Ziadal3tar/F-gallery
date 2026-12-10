@@ -1,3 +1,5 @@
+import { AppModule } from '../../app.module';
+import { HttpClientTestingModule } from '@angular/common/http/testing';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { RefreshTokenComponent } from './refresh-token.component';
@@ -8,7 +10,7 @@ describe('RefreshTokenComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ RefreshTokenComponent ]
+      imports: [AppModule,HttpClientTestingModule]
     })
     .compileComponents();
 

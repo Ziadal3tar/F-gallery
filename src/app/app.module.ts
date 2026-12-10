@@ -1,6 +1,6 @@
 import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
-import {  HttpClient, HttpClientModule } from '@angular/common/http';
+import {  HttpClientModule } from '@angular/common/http';
 
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
@@ -13,7 +13,7 @@ import { AdminComponent } from './components/admin/admin.component';
 import { PhotodetailsComponent } from './components/photodetails/photodetails.component';
 import { AddComponent } from './components/add/add.component';
 import { RefreshTokenComponent } from './components/refresh-token/refresh-token.component';
-import { OwlModule } from 'ngx-owl-carousel';
+import { CollectionComponent } from './components/collection/collection.component';
 import { RouterModule } from '@angular/router';
 
 @NgModule({
@@ -26,6 +26,7 @@ import { RouterModule } from '@angular/router';
     AdminComponent,
     PhotodetailsComponent,
     AddComponent,
+    CollectionComponent,
     RefreshTokenComponent
   ],
   imports: [
@@ -34,7 +35,7 @@ import { RouterModule } from '@angular/router';
     RouterModule,
     ReactiveFormsModule,
     HttpClientModule,
-    BrowserModule, OwlModule],
+    BrowserModule],
   providers: [],
   bootstrap: [AppComponent]
 })

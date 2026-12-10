@@ -1,0 +1,12 @@
+<ng-container *ngIf="view | async as vm"><section *ngIf="!discussed || vm.total">
+<h2 *ngIf="discussed" class="heading discussion-picks">الأكثر نقاشًا</h2>
+<div class="catalog-tools" *ngIf="!preview"><label class="search"><span aria-hidden="true">⌕</span><input #search type="search" [value]="query.value" placeholder="ابحث باسم العمل أو وصفه" aria-label="ابحث باسم العمل أو وصفه" (input)="query.next(search.value)"></label><div class="view-switch" role="group" aria-label="طريقة عرض الأعمال"><button type="button" [attr.aria-pressed]="!listView" (click)="listView=false">شبكة</button><button type="button" [attr.aria-pressed]="listView" (click)="listView=true">فهرس</button></div><span class="total" aria-live="polite" *ngIf="vm.status==='ready'">الأعمال المعروضة <b>{{vm.pieces.length}}</b></span></div>
+<div class="state" *ngIf="vm.status==='loading'" role="status"><i class="loading-mark"></i> جارٍ تحميل الأعمال…</div>
+<div class="state" *ngIf="vm.status==='error'" role="status"><p>تعذّر تحديث المجموعة.</p><button class="text-link" type="button" (click)="retry()">إعادة المحاولة</button></div>
+<div class="state" *ngIf="vm.status==='ready' && !vm.pieces.length" role="status"><p>{{query.value?'لا توجد أعمال تطابق بحثك.':'لا توجد أعمال معروضة حاليًا.'}}</p><button *ngIf="query.value" class="text-link" (click)="query.next('')">مسح البحث</button></div>
+<div class="wall" [class.preview]="preview" [class.index-view]="listView">
+<button class="work" *ngFor="let a of vm.pieces; trackBy:track" (click)="selected=a" [attr.aria-label]="'عرض '+a.name">
+<span class="image-wrap"><img *ngIf="a.images?.[0] && !broken.has(a.images[0]); else missing" [src]="image(a.images[0],800)" [attr.srcset]="image(a.images[0],450)+' 450w, '+image(a.images[0],800)+' 800w'" sizes="(max-width:590px) 92vw,(max-width:900px) 44vw,30vw" loading="lazy" decoding="async" alt="" (error)="broken.add(a.images[0])"><ng-template #missing><span class="missing">الصورة غير متاحة</span></ng-template></span>
+<span class="caption"><span><strong dir="auto">{{a.name}}</strong><span *ngIf="listView" class="excerpt" dir="auto">{{a.description}}</span><small *ngIf="a.hide">مخفي عن الزوّار</small></span><b aria-hidden="true">↖</b></span>
+</button></div></section></ng-container>
+<app-photodetails *ngIf="selected as work" [data]="work" (Close)="selected=undefined"></app-photodetails>
